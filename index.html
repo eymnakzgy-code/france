@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Amour Éternel | Paris</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'paris-navy': '#0A1128',
+                        'paris-gold': '#D4AF37',
+                        'paris-cream': '#F5E6D3',
+                        'paris-rose': '#E6C9C9',
+                        'paris-charcoal': '#1A1A1A',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        script: ['Great Vibes', 'cursive'],
+                        cinzel: ['Cinzel', 'serif'],
+                        body: ['Lato', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'grain': "url('https://upload.wikimedia.org/wikipedia/commons/7/76/Grain_texture.jpg')",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Cinematic Styles */
+        body {
+            background-color: #0A1128;
+            color: #F5E6D3;
+            overflow-x: hidden;
+        }
+
+        .film-grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.05"/%3E%3C/svg%3E');
+            z-index: 50;
+            opacity: 0.4;
+        }
+
+        .text-glow {
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes fadeInSlow {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .animate-fade-in {
+            animation: fadeInSlow 2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0; 
+        }
+
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-700 { animation-delay: 0.7s; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A1128;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="smooth-scroll antialiased">
+
+    <!-- Cinematic Film Grain Overlay -->
+    <div class="film-grain"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-40 transition-all duration-500 py-6 px-4 lg:px-12 bg-gradient-to-b from-black/80 to-transparent">
+        <div class="flex justify-between items-center max-w-7xl mx-auto">
+            <div class="text-2xl lg:text-3xl font-cinzel text-paris-gold tracking-widest uppercase cursor-pointer">
+                L'Amour
+            </div>
+            <div class="hidden md:flex space-x-8 font-body text-xs tracking-[0.2em] text-paris-cream uppercase">
+                <a href="#hikaye" class="hover:text-paris-gold transition-colors duration-300">Hikaye</a>
+                <a href="#mekan" class="hover:text-paris-gold transition-colors duration-300">Mekan</a>
+                <a href="#deneyim" class="hover:text-paris-gold transition-colors duration-300">Deneyim</a>
+                <a href="#rezervasyon" class="hover:text-paris-gold transition-colors duration-300">Rezervasyon</a>
+            </div>
+            <button class="border border-paris-gold text-paris-gold px-6 py-2 text-xs uppercase tracking-widest hover:bg-paris-gold hover:text-paris-navy transition-all duration-500">
+                Davetiye
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen w-full overflow-hidden flex items-center justify-center">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=2073&auto=format&fit=crop" 
+                 alt="Paris Sunset Cinematic" 
+                 class="w-full h-full object-cover opacity-60 scale-105 animate-[pulse_10s_ease-in-out_infinite]">
+            <div class="absolute inset-0 bg-gradient-to-b from-paris-navy/30 via-transparent to-paris-navy"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <p class="text-paris-gold font-script text-3xl md:text-5xl mb-4 animate-fade-in">Paris'te Bir Gün Batımı</p>
+            <h1 class="font-cinzel text-5xl md:text-8xl lg:text-9xl text-paris-cream tracking-tighter mb-6 text-glow animate-fade-in delay-300">
+                L'Éternité
+            </h1>
+            <p class="font-body text-paris-rose/80 text-sm md:text-lg tracking-[0.3em] uppercase mb-10 animate-fade-in delay-500 max-w-2xl mx-auto border-t border-b border-paris-gold/30 py-4">
+                Tutku &bull; Zarafet &bull; Zamansızlık
+            </p>
+            <div class="animate-fade-in delay-700">
+                <a href="#mekan" class="group relative inline-flex items-center justify-center overflow-hidden rounded-full border border-paris-gold/50 px-8 py-3 transition-all duration-300 hover:border-paris-gold hover:bg-paris-gold/10">
+                    <span class="mr-2 text-xs uppercase tracking-widest text-paris-cream group-hover:text-white">Keşfet</span>
+                    <svg class="h-4 w-4 text-paris-gold transition-transform duration-300 group-hover:translate-y-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section 1: The Atmosphere (Atmosphere) -->
+    <section id="mekan" class="relative py-24 px-6 md:px-12 bg-paris-navy overflow-hidden">
+        <!-- Decorative Background Element -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-paris-gold/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            
+            <!-- Visual Grid -->
+            <div class="relative grid grid-cols-2 gap-4">
+                <div class="space-y-4 mt-8">
+                    <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=2070&auto=format&fit=crop" 
+                         alt="Luxury Hotel Interior" 
+                         class="w-full h-64 object-cover rounded-sm shadow-2xl opacity-90 hover:opacity-100 transition-opacity duration-500 border-l-2 border-paris-gold">
+                    <img src="https://r.resimlink.com/1x4PH.webp" 
+                         alt="Silk Curtains" 
+                         class="w-full h-48 object-cover rounded-sm shadow-xl opacity-80 hover:opacity-100 transition-opacity duration-500">
+                </div>
+                <div class="space-y-4">
+                    <img src="https://r.resimlink.com/y1pbEc8.webp" 
+                         alt="Chandelier" 
+                         class="w-full h-80 object-cover rounded-sm shadow-2xl opacity-90 hover:opacity-100 transition-opacity duration-500">
+                     <div class="bg-gradient-to-br from-paris-gold/20 to-transparent p-6 border border-paris-gold/20 flex flex-col justify-center h-32 items-center text-center">
+                        <span class="font-script text-3xl text-paris-gold">18:45</span>
+                        <span class="text-xs uppercase tracking-widest text-paris-cream/70 mt-1">Gün Batımı</span>
+                     </div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="text-left space-y-8 relative z-10">
+                <span class="text-paris-gold text-xs font-bold tracking-[0.4em] uppercase">Aristokrat Atmosfer</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-paris-cream leading-tight">
+                    Kristal Avizelerin Altında <br> <span class="italic text-paris-gold">Fısıldayan Gölgeler</span>
+                </h2>
+                <p class="font-body text-paris-cream/70 leading-relaxed font-light text-lg">
+                    Paris'in kalbinde, tarihin modern lüksle dans ettiği gizli bir saray. İpek perdelerin arasından süzülen altın rengi güneş ışığı, kristal kadehlerin kenarında parıldıyor. Burası sadece bir mekan değil; zamanın durduğu, tutkunun havada bir parfüm gibi asılı kaldığı bir sığınak.
+                </p>
+                <p class="font-body text-paris-cream/70 leading-relaxed font-light text-lg">
+                    Şampanya köpüklerinin fısıltısı, taze güllerin kokusu ve uzaktan gelen piyano notaları... Sofistike bir akşam için her detay mükemmellik için işlendi.
+                </p>
+                <button class="mt-4 border-b border-paris-gold text-paris-gold pb-1 text-sm uppercase tracking-widest hover:text-white transition-colors">
+                    Galeriyi İncele
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Details (The Senses) -->
+    <section id="deneyim" class="py-24 bg-[#080d20] relative">
+        <div class="max-w-6xl mx-auto px-6 text-center mb-16">
+            <h2 class="font-script text-5xl md:text-6xl text-paris-gold mb-4">Detayların Büyüsü</h2>
+            <p class="font-body text-paris-cream/60 tracking-widest uppercase text-xs">Aşkın Beş Hali</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-6 max-w-7xl mx-auto">
+            <!-- Card 1 -->
+            <div class="group relative h-[500px] overflow-hidden cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1597075687490-8f673c6c17f6?q=80&w=1887&auto=format&fit=crop" alt="Champagne" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100">
+                <div class="absolute inset-0 bg-gradient-to-t from-paris-navy via-transparent to-transparent opacity-90"></div>
+                <div class="absolute bottom-10 left-8 right-8 text-center transition-transform duration-500 group-hover:-translate-y-2">
+                    <h3 class="font-cinzel text-2xl text-paris-cream mb-2">Şampanya & Havyar</h3>
+                    <p class="font-body text-xs text-paris-gold tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">Köpüren Tutku</p>
+                </div>
+            </div>
+
+            <!-- Card 2 (Center Focus) -->
+            <div class="group relative h-[500px] overflow-hidden cursor-pointer mt-0 md:-mt-12 shadow-[0_0_30px_rgba(212,175,55,0.1)]">
+                <img src="https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?q=80&w=1893&auto=format&fit=crop" alt="Red Roses" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100">
+                <div class="absolute inset-0 bg-gradient-to-t from-paris-navy via-transparent to-transparent opacity-90"></div>
+                <div class="absolute bottom-10 left-8 right-8 text-center transition-transform duration-500 group-hover:-translate-y-2">
+                    <h3 class="font-cinzel text-2xl text-paris-cream mb-2">Kırmızı Güller</h3>
+                    <p class="font-body text-xs text-paris-gold tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">Romantik Esinti</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="group relative h-[500px] overflow-hidden cursor-pointer">
+                <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=1887&auto=format&fit=crop" alt="Elegant Wedding Dress" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-70 group-hover:opacity-100">
+                <div class="absolute inset-0 bg-gradient-to-t from-paris-navy via-transparent to-transparent opacity-90"></div>
+                <div class="absolute bottom-10 left-8 right-8 text-center transition-transform duration-500 group-hover:-translate-y-2">
+                    <h3 class="font-cinzel text-2xl text-paris-cream mb-2">Haute Couture</h3>
+                    <p class="font-body text-xs text-paris-gold tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">Zarif Silüetler</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote / Mood Section -->
+    <section class="py-32 px-6 bg-paris-navy relative flex items-center justify-center border-y border-paris-gold/10">
+         <div class="absolute inset-0 opacity-10" style="background-image: url('https://www.transparenttextures.com/patterns/black-linen.png');"></div>
+         <div class="max-w-4xl text-center relative z-10">
+             <div class="text-paris-gold text-6xl mb-6 font-serif opacity-30">"</div>
+             <p class="font-serif text-2xl md:text-4xl text-paris-cream/90 italic leading-relaxed">
+                 Paris bir şehir değil, bir dünyadır. Sadece aşıkların bildiği bir dilde konuşur; rüzgarın, şarabın ve sessizliğin dili.
+             </p>
+             <div class="mt-8 flex items-center justify-center space-x-4">
+                 <span class="h-px w-12 bg-paris-gold"></span>
+                 <span class="font-cinzel text-sm text-paris-gold tracking-widest">L'Amour</span>
+                 <span class="h-px w-12 bg-paris-gold"></span>
+             </div>
+         </div>
+    </section>
+
+    <!-- Reservation / Contact Section -->
+    <section id="rezervasyon" class="py-24 px-6 relative bg-[#050914]">
+        <div class="max-w-3xl mx-auto border border-paris-gold/30 p-8 md:p-12 relative">
+            <!-- Decorative Corners -->
+            <div class="absolute top-0 left-0 w-4 h-4 border-t border-l border-paris-gold"></div>
+            <div class="absolute top-0 right-0 w-4 h-4 border-t border-r border-paris-gold"></div>
+            <div class="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-paris-gold"></div>
+            <div class="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-paris-gold"></div>
+
+            <div class="text-center mb-10">
+                <h2 class="font-cinzel text-3xl text-paris-cream mb-2">Özel Davet</h2>
+                <p class="font-body text-paris-cream/60 text-sm">Bu eşsiz geceye katılmak için yerinizi ayırtın.</p>
+            </div>
+
+            <form class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-paris-gold text-xs uppercase tracking-widest mb-2">İsim Soyisim</label>
+                        <input type="text" class="w-full bg-transparent border-b border-paris-gold/30 text-paris-cream py-2 focus:outline-none focus:border-paris-gold transition-colors font-serif">
+                    </div>
+                    <div>
+                        <label class="block text-paris-gold text-xs uppercase tracking-widest mb-2">Tarih</label>
+                        <input type="date" class="w-full bg-transparent border-b border-paris-gold/30 text-paris-cream py-2 focus:outline-none focus:border-paris-gold transition-colors font-serif">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-paris-gold text-xs uppercase tracking-widest mb-2">E-Posta</label>
+                    <input type="email" class="w-full bg-transparent border-b border-paris-gold/30 text-paris-cream py-2 focus:outline-none focus:border-paris-gold transition-colors font-serif">
+                </div>
+                
+                <div class="text-center pt-8">
+                    <button type="button" class="bg-paris-gold/10 hover:bg-paris-gold text-paris-gold hover:text-paris-navy border border-paris-gold px-10 py-3 text-xs uppercase tracking-[0.2em] transition-all duration-500">
+                        Rezervasyon Yap
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-paris-gold/20 text-center">
+        <div class="font-cinzel text-2xl text-paris-gold mb-6 tracking-widest">L'Amour Éternel</div>
+        <div class="flex justify-center space-x-6 mb-8">
+            <a href="#" class="text-paris-cream/50 hover:text-paris-gold transition-colors text-xs uppercase tracking-wider">Instagram</a>
+            <a href="#" class="text-paris-cream/50 hover:text-paris-gold transition-colors text-xs uppercase tracking-wider">Pinterest</a>
+            <a href="#" class="text-paris-cream/50 hover:text-paris-gold transition-colors text-xs uppercase tracking-wider">Vogue</a>
+        </div>
+        <p class="text-paris-cream/30 text-[10px] font-body tracking-widest uppercase">
+            &copy; 2024 Paris Luxury Collection. All Rights Reserved.
+        </p>
+    </footer>
+
+    <script>
+        // Simple Smooth Scroll & Navbar effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-paris-navy/95', 'backdrop-blur-md', 'shadow-lg');
+                navbar.classList.remove('bg-gradient-to-b');
+            } else {
+                navbar.classList.remove('bg-paris-navy/95', 'backdrop-blur-md', 'shadow-lg');
+                navbar.classList.add('bg-gradient-to-b');
+            }
+        });
+
+        // Entrance animations for elements when they come into view
+        const observerOptions = {
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                    entry.target.style.opacity = 1;
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section h2, section p, .group').forEach(el => {
+            el.style.opacity = 0;
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
